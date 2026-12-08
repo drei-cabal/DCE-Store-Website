@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { formatDeadline, formatPrice, getOrderState, normalizeCatalog, validateOrderUrl } from '../js/catalog-model.js';
+import { formatDeadline, formatPrice, getOrderState, normalizeCatalog, validateOrderUrl } from '../public/js/catalog-model.js';
 
 const responder = 'https://docs.google.com/forms/d/e/example_ID/viewform';
 const image = { src: 'assets/products/shirt.webp', alt: 'Front of the shirt', width: 720, height: 480 };

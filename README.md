@@ -6,17 +6,30 @@ The supplied catalog contains three sample listings. Preview mode is enabled.
 
 ## Preview on your computer
 
-1. Install Python 3 if needed. Open a terminal in the project folder.
-2. Start the local file server.
+Install Node.js 24 with npm. From the repository root, start Wrangler's local server.
 
-   ```powershell
-   python -m http.server 8000 --bind 127.0.0.1
-   ```
+```powershell
+npx.cmd wrangler dev --port 8000
+```
 
-   Use `python3` if that is the Python command on your computer. If port 8000 is busy, use 8001 in the command and URL.
-3. Open [the local storefront](http://127.0.0.1:8000/) and refresh the page after editing. Stop the server with **Ctrl+C**. Open the HTTP address because browsers generally block JavaScript module imports when opening `index.html` directly.
+Use `npx` on macOS or Linux. Open the storefront over HTTP so browser module imports work. Stop the server with **Ctrl+C**. [Local storefront](http://127.0.0.1:8000/)
 
-The website uses browser-native HTML, CSS, and JavaScript. Serving the site requires only a static file host.
+## Deploy to Cloudflare Workers from GitHub
+
+1. Commit and push the repository changes, including `public/` and `wrangler.jsonc`, to the GitHub `main` branch.
+2. In the department's Cloudflare account on the Workers Free plan, open **Workers & Pages → Create application → GitHub**. Authorize the integration and select this repository. For an existing `dce-store-website` Worker, use **Settings → Builds → Connect**. [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)
+3. Enter the settings below and select **Save and Deploy**. Open the assigned `workers.dev` URL after deployment. Future pushes to `main` trigger a deployment.
+
+| Setting | Value |
+| --- | --- |
+| Worker name | `dce-store-website` |
+| Production branch | `main` |
+| Root directory | Repository root (leave blank) |
+| Build command | `exit 0` |
+| Deploy command | `npx wrangler deploy` |
+| Static assets directory (set in `wrangler.jsonc`) | `./public` |
+
+The storefront uses browser-native HTML, CSS, and JavaScript, so `exit 0` is a no-op. Keep documentation, tests, secrets, and private configuration outside `public/`. Cloudflare applies `public/_headers` to static responses and serves the storefront files directly. [Static Assets](https://developers.cloudflare.com/workers/static-assets/) · [Asset configuration](https://developers.cloudflare.com/workers/static-assets/binding/)
 
 ## Officer handover
 

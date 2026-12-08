@@ -10,7 +10,7 @@ const widths = [320, 360, 390, 430, 768, 1024, 1440, 1920];
 const approvedPhoto = { src: 'assets/products/approved.webp', alt: 'Front of the example shirt', width: 720, height: 480 };
 const form = 'https://docs.google.com/forms/d/e/testFixture/viewform';
 const shortForm = 'https://forms.gle/TestFixture';
-const samplePhoto = path.resolve('assets/preview/shirt.webp');
+const samplePhoto = path.resolve(__dirname, '../public/assets/preview/shirt.webp');
 const fixture = {
   id: 'live-item', name: 'Example Shirt', category: 'Apparel', status: 'open',
   campaign: 'Example campaign', price: 375, description: 'Example product description.',
