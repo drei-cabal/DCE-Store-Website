@@ -1,9 +1,133 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101828"><title>DCE Store — Department merchandise</title><style>
-:root{--ink:#101828;--muted:#596579;--paper:#fff;--soft:#f0f3f7;--line:#e0e5ed;--accent:#c4fa70}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #3768bd;outline-offset:4px}.wrap{max-width:1200px;margin:auto;padding:0 28px}.strip{background:var(--ink);color:white;text-align:center;padding:8px 16px;font-size:11px;letter-spacing:.15em;font-weight:650}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px}.brand{text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.07em;font-size:25px;white-space:nowrap}.mark{display:grid;place-items:center;background:var(--ink);color:var(--accent);width:33px;height:33px;border-radius:8px;font-size:19px;letter-spacing:-.1em}.navlinks{display:flex;gap:25px;align-items:center;font-size:14px}.navlinks a{text-decoration:none}.navlinks a:hover{text-decoration:underline}.hero{background:#142238;color:white;display:grid;grid-template-columns:1.12fr .88fr;min-height:410px;overflow:hidden;border-radius:12px}.hero-copy{padding:52px 46px;align-self:center}.eyebrow{font-size:11px;letter-spacing:.15em;font-weight:750;text-transform:uppercase;color:var(--muted)}.hero .eyebrow{color:var(--accent)}h1,h2,h3,p{margin:0}h1{font-size:clamp(46px,6vw,82px);letter-spacing:-.085em;line-height:.99;margin:20px 0 22px}h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.055em;line-height:1.12}h3{font-size:19px;letter-spacing:-.025em}.hero p{color:#d0d8e5;max-width:420px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:6px;background:var(--ink);color:white;font-size:14px;font-weight:700;padding:12px 19px;text-decoration:none;min-height:45px}.hero .btn{background:var(--accent);color:#101828;margin-top:25px}.hero-art{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 55% 50%,#496083 0,#263a57 40%,#142238 75%);min-height:330px}.hero-art svg{width:90%;max-width:420px;filter:drop-shadow(0 25px 20px #07132199);transform:rotate(-8deg)}.hero-art small{position:absolute;bottom:18px;right:22px;color:#b3c4dc;font-size:10px;letter-spacing:.16em}.notice{margin-top:18px;padding:10px 14px;background:#f5f6f8;color:#4d596d;font-size:13px;border-left:3px solid #9ba9bd}.section{padding:64px 0}.heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}.heading p{color:var(--muted);margin-top:8px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.filter{border:1px solid var(--line);border-radius:100px;background:white;padding:7px 15px;font-size:13px;color:var(--ink)}.filter[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.product{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}.visual{background:#edf1f6;aspect-ratio:1.2;position:relative;display:grid;place-items:center;overflow:hidden}.visual svg{width:70%;height:82%;filter:drop-shadow(0 12px 8px #14223822)}.visual img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.status{position:absolute;top:13px;left:13px;background:white;border-radius:4px;padding:4px 9px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.product-body{padding:20px;display:flex;flex-direction:column;flex:1;gap:8px}.price{font-weight:700;font-size:15px}.description{font-size:14px;color:var(--muted);flex:1}.product .btn{margin-top:10px;width:100%}.btn:disabled{background:#e7ebf1;color:#596579;cursor:not-allowed}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:25px}.step{border-top:1px solid var(--line);padding:20px 0}.number{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.1em}.step h3{margin:8px 0}.step p{color:var(--muted);font-size:14px}.faq{max-width:850px}details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:650}details p{margin-top:12px;color:var(--muted)}.band{background:var(--soft)}footer{padding:28px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.empty{grid-column:1/-1;color:var(--muted)}@media(max-width:800px){.wrap{padding:0 18px}.nav{min-height:70px;flex-wrap:wrap;padding-top:10px;padding-bottom:12px;gap:8px}.navlinks{gap:15px;font-size:12px;flex-wrap:wrap}.hero{grid-template-columns:1fr}.hero-copy{padding:36px 25px}.hero-art{min-height:220px;max-height:260px}.hero-art svg{height:240px;width:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.product-body{padding:14px}.section{padding:45px 0}.steps{grid-template-columns:1fr;gap:0}.heading{display:block}}@media(max-width:460px){.grid{grid-template-columns:1fr}.visual{aspect-ratio:1.45}.brand{font-size:22px}.navlinks{width:100%;justify-content:space-between}.strip{font-size:9px}.hero h1{font-size:50px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body><div class="strip">DEPARTMENT OF COMPUTING EDUCATION · STUDENT GOVERNMENT</div><header class="wrap nav"><a class="brand" href="#home"><span class="mark" aria-hidden="true">D.</span>DCE STORE.</a><nav class="navlinks" aria-label="Main navigation"><a href="#home">Home</a><a href="#shop">Collection</a><a href="#how">How to order</a><a href="#faq">FAQs</a></nav></header><main id="home"><div class="wrap"><section class="hero"><div class="hero-copy"><div class="eyebrow">The department collection</div><h1>Wear your<br>identity.</h1><p>Official DCE merchandise. Find your essentials, explore the collection and order through our official forms.</p><a class="btn" href="#shop">Explore collection <span aria-hidden="true">↗</span></a></div><div class="hero-art" id="heroArt"><small>ILLUSTRATIVE ARTWORK</small></div></section><p class="notice" id="demoNotice">Preview mode — sample merchandise only. Official prices, artwork and order forms have not been connected.</p><section class="section" id="shop"><div class="heading"><div><div class="eyebrow">01 / Shop</div><h2>Find your essentials.</h2><p>Browse available merchandise and open its official order form.</p></div></div><div class="filters" id="filters" aria-label="Filter products"></div><div class="grid" id="products"></div></section></div><section class="band" id="how"><div class="wrap section"><div class="eyebrow">02 / Ordering guide</div><h2>Three simple steps.</h2><div class="steps"><article class="step"><span class="number">01</span><h3>Choose your merchandise</h3><p>Review the product, available sizes, price and ordering deadline.</p></article><article class="step"><span class="number">02</span><h3>Complete the official form</h3><p>Use your UMindanao account and enter the requested information accurately. Follow the payment instructions in the form.</p></article><article class="step"><span class="number">03</span><h3>Await confirmation</h3><p>Keep your response copy and payment receipt. Follow the DSG's official updates for verification and claiming.</p></article></div></div></section><section class="wrap section" id="faq"><div class="eyebrow">03 / Help</div><h2>Frequently asked questions.</h2><div class="faq"><details><summary>Which email address should I use?</summary><p>Use your official @umindanao.edu.ph Google account when completing the order form.</p></details><details><summary>Can I place another order?</summary><p>Follow the instructions for the merchandise campaign. Do not resubmit a form just to correct an existing order; contact the DSG officers for assistance.</p></details><details><summary>Can I cancel or request a refund?</summary><p>Review the campaign's ordering and refund policy before paying. Exceptional concerns should be raised directly with the DSG, subject to applicable requirements.</p></details><details><summary>How do I know when my merchandise is ready?</summary><p>Follow the official department announcements and claiming instructions for the campaign.</p></details></div></section></main><footer><div class="wrap foot"><strong>DCE STORE. / DCE–DSG</strong><span>University of Mindanao · Department of Computing Education</span></div></footer><script src="catalog.js"></script><script>
-const shirts=(color,jersey=false)=>`<svg viewBox="0 0 280 260" role="img" aria-label="Illustrative ${jersey?'jersey':'shirt'}"><path d="M94 24 44 42 12 104 59 129 76 100V239H204V100L221 129 268 104 236 42 186 24Q140 65 94 24Z" fill="${color}" stroke="#0d1b2e" stroke-width="2"/><path d="M94 24Q140 65 186 24" fill="none" stroke="#a8b6c8" stroke-width="6"/>${jersey?'<path d="M76 119 204 175V200L76 144Z" fill="#8aaccb"/><path d="M76 154 204 210V239L76 184Z" fill="#183450"/>':''}<path d="M82 230H198" stroke="#8194ae" stroke-opacity=".5"/><text x="140" y="131" text-anchor="middle" font-family="system-ui" font-size="42" font-weight="900" fill="white">DCE</text><text x="140" y="149" text-anchor="middle" font-family="system-ui" font-size="8" letter-spacing="3" fill="#c8d5e5">COMPUTING</text></svg>`;
-const lace=`<svg viewBox="0 0 280 260" role="img" aria-label="Illustrative lanyard"><path d="M121 27C23 9 24 100 128 192H152C256 100 257 9 159 27" fill="none" stroke="#192c47" stroke-width="24"/><path d="M121 27C23 9 24 100 128 192H152C256 100 257 9 159 27" fill="none" stroke="#c4fa70" stroke-width="3" stroke-dasharray="9 12"/><rect x="127" y="191" width="26" height="19" rx="3" fill="#9caabd"/><path d="M140 211V240Q159 251 158 229" fill="none" stroke="#67778d" stroke-width="5"/></svg>`;
-document.getElementById('heroArt').insertAdjacentHTML('afterbegin',shirts('#263c5b'));
-const products=window.DCE_PRODUCTS||[];let current='All';const categories=['All',...new Set(products.map(p=>p.category))];const filters=document.getElementById('filters');const list=document.getElementById('products');
-function render(){filters.replaceChildren();categories.forEach(c=>{const b=document.createElement('button');b.className='filter';b.textContent=c;b.setAttribute('aria-pressed',String(c===current));b.onclick=()=>{current=c;render();[...filters.children].find(el=>el.textContent===c)?.focus()};filters.append(b)});list.replaceChildren();const visible=products.filter(p=>current==='All'||p.category===current);if(!visible.length){const p=document.createElement('p');p.className='empty';p.textContent='No merchandise is currently listed.';list.append(p)}visible.forEach(p=>{const card=document.createElement('article');card.className='product';const visual=document.createElement('div');visual.className='visual';if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.name;img.loading='lazy';visual.append(img)}else{visual.innerHTML=p.art==='lanyard'?lace:shirts(p.art==='jersey'?'#315b86':'#24364e',p.art==='jersey')}const status=document.createElement('span');status.className='status';status.textContent=p.status==='open'?'Open for orders':p.status==='closed'?'Closed':'Preview';visual.append(status);const body=document.createElement('div');body.className='product-body';const title=document.createElement('h3');title.textContent=p.name;const price=document.createElement('p');price.className='price';price.textContent=p.price||'Price to be announced';const desc=document.createElement('p');desc.className='description';desc.textContent=p.description;body.append(title,price,desc);let url;try{url=new URL(p.formUrl)}catch{}const valid=url&&url.protocol==='https:'&&(url.hostname==='forms.gle'||(url.hostname==='docs.google.com'&&url.pathname.startsWith('/forms/')));if(p.status==='open'&&valid){const a=document.createElement('a');a.className='btn';a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Order now ↗';body.append(a)}else{const b=document.createElement('button');b.className='btn';b.disabled=true;b.textContent=p.status==='closed'?'Orders closed':'Ordering not available';body.append(b)}card.append(visual,body);list.append(card)})}render();if(window.DCE_PREVIEW===false){document.getElementById('demoNotice').hidden=true}
-</script></body></html>
+<!doctype html>
+<html lang="en-PH" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152a23">
+  <meta name="description" content="Browse DCE Store merchandise from the Department of Computing Education Student Government at the University of Mindanao.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DCE Store">
+  <meta property="og:title" content="DCE Store | Department merchandise">
+  <meta property="og:description" content="Explore department apparel and accessories, and find official ordering information.">
+  <meta property="og:image" content="./assets/store-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DCE Store wordmark with University of Mindanao and DCE Student Government identification">
+  <title>DCE Store | Department merchandise</title>
+  <link rel="icon" href="./assets/store-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/store.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="home" tabindex="-1">
+    <div class="container header-layout">
+      <a class="wordmark" href="#home"><span class="wordmark-symbol" aria-hidden="true">/&gt;</span> DCE Store</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#how">How to Order</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">University of Mindanao <span aria-hidden="true">/</span> DCE–DSG</p>
+        <h1 id="hero-title">Made for <em>DCE.</em></h1>
+        <p class="hero-description">Department merchandise from the Department of Computing Education Student Government.</p>
+        <a class="button button-accent" href="#shop">Browse merchandise <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="hero-art" id="hero-art">
+        <span class="hero-pattern" aria-hidden="true">&lt;DCE&gt;</span>
+        <figcaption class="hero-caption" hidden></figcaption>
+      </figure>
+    </section>
+
+    <section class="section container shop" aria-labelledby="shop" data-loading>
+      <h2 id="shop" tabindex="-1">Merchandise</h2>
+      <div class="catalog-toolbar" hidden>
+        <div class="category-filters" role="group" aria-label="Filter by category" hidden></div>
+        <p class="result-count" role="status" aria-atomic="true"></p>
+      </div>
+      <p class="preview-note" id="preview-note" hidden><strong>Catalog preview.</strong> These are sample items. Ordering is closed during preview.</p>
+      <p id="catalog-message" hidden></p>
+      <noscript><p class="catalog-fallback">Enable JavaScript to browse merchandise. The ordering guide and FAQs are available below.</p></noscript>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="guide section" aria-labelledby="how">
+      <div class="container">
+        <h2 id="how" tabindex="-1">How to order</h2>
+        <p>Each open item links to its official Google Form.</p>
+        <ol class="steps" role="list">
+          <li>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+            <h3>Browse merchandise</h3><p>Find an item whose status is Open for Orders.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h4"/></svg>
+            <h3>Review the details</h3><p>Check the price, sizes, and deadline when listed.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 4h7v7m0-7-9 9m-1-8H4v15h15v-6"/></svg>
+            <h3>Open the official form</h3><p>Select Order Now and use your official UMindanao Google account.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M7 15h4"/></svg>
+            <h3>Follow the form instructions</h3><p>Check your information and follow the campaign’s payment instructions in the form.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 6 9-6"/></svg>
+            <h3>Wait for confirmation</h3><p>Keep your response copy and receipt. Follow official DSG updates for claiming.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section container faq" aria-labelledby="faq">
+      <h2 id="faq" tabindex="-1">Frequently asked questions</h2>
+      <div class="faq-list">
+        <details><summary>Which email address should I use?</summary><p>Use your official @umindanao.edu.ph Google account when completing the order form.</p></details>
+        <details><summary>How do I place an order?</summary><p>Choose an item marked Open for Orders, review its details, and select Order Now to continue to the official Google Form. Follow the instructions in that form.</p></details>
+        <details><summary>Can I place more than one order?</summary><p>Follow the instructions for the merchandise campaign, since each campaign may have its own rules for additional orders.</p></details>
+        <details><summary>What if I entered the wrong information?</summary><p>Contact the DSG officers for assistance before submitting another response to correct an existing order.</p></details>
+        <details><summary>Where do I find payment instructions?</summary><p>Follow the payment instructions in the campaign’s official Google Form. Keep your payment receipt and response copy.</p></details>
+        <details><summary>Can I cancel or request a refund?</summary><p>Review the campaign’s ordering and refund policy before paying. Raise exceptional concerns directly with the DSG.</p></details>
+        <details><summary>How do I claim my merchandise?</summary><p>Follow the official department announcements and the claiming instructions for your campaign.</p></details>
+        <details><summary>Who can help with my order?</summary><p>Reach out to the Department of Computing Education Student Government officers through the department’s official channels.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div>
+        <a class="wordmark" href="#home"><span class="wordmark-symbol" aria-hidden="true">/&gt;</span> DCE Store</a>
+        <p>Department Student Government<br>Department of Computing Education<br>University of Mindanao</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#shop">Shop</a>
+        <a href="#how">How to Order</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="product-dialog" id="product-details" aria-labelledby="product-details-title">
+    <div class="dialog-top">
+      <form method="dialog">
+        <button class="button button-outline" type="submit">Close <span aria-hidden="true">×</span></button>
+      </form>
+    </div>
+    <div class="dialog-content"></div>
+  </dialog>
+</body>
+</html>
