@@ -130,6 +130,61 @@ async function checkLayouts(browser) {
   await page.close();
 }
 
+async function checkSafeArea(browser) {
+  const scenarios = [
+    { viewport: { width: 390, height: 844 }, insets: { top: 59, bottom: 34, left: 0, right: 0 } },
+    { viewport: { width: 700, height: 390 }, insets: { top: 0, bottom: 21, left: 47, right: 47 } }
+  ];
+  for (const { viewport, insets } of scenarios) {
+    const page = await browser.newPage({ viewport, isMobile: true, hasTouch: true });
+    try {
+      const session = await page.context().newCDPSession(page);
+      await session.send('Emulation.setSafeAreaInsetsOverride', { insets });
+      for (const url of [base, shopPage]) {
+        await page.goto(url);
+        const header = page.locator('.site-header');
+        const brand = header.locator('.wordmark');
+        const menu = header.getByRole('button', { name: 'Menu' });
+        const safe = ({ x, y, width, height }) =>
+          x >= insets.left && x + width <= viewport.width - insets.right &&
+          y >= insets.top && y + height <= viewport.height - insets.bottom;
+        await visible(menu);
+        assert.ok(safe(await brand.boundingBox()));
+        assert.ok(safe(await menu.boundingBox()));
+        const skip = page.getByRole('link', { name: 'Skip to content' });
+        await skip.focus();
+        assert.ok(safe(await skip.boundingBox()));
+        await skip.blur();
+        await page.evaluate(() => window.scrollTo(0, 180));
+        assert.ok(await page.evaluate(() => window.scrollY > 0));
+        assert.equal(Math.round((await header.boundingBox()).y), 0);
+        assert.ok(safe(await brand.boundingBox()));
+        await menu.tap();
+        const shopLink = header.getByRole('link', { name: 'Shop', exact: true });
+        await visible(shopLink);
+        assert.ok(safe(await shopLink.boundingBox()));
+        if (url === base) {
+          await header.getByRole('link', { name: 'About', exact: true }).tap();
+          const about = page.getByRole('heading', { name: 'About DCE Store' });
+          assert.ok((await about.boundingBox()).y >= (await header.boundingBox()).height);
+        }
+      }
+      const trigger = page.getByRole('button', { name: 'View Details: Department Shirt' });
+      await page.locator('.menu-toggle').tap();
+      await trigger.tap();
+      const close = page.getByRole('dialog').getByRole('button', { name: /Close/ });
+      assert.ok(await close.evaluate((button, insets) => {
+        const { top, left, right, bottom } = button.closest('dialog').getBoundingClientRect();
+        return top >= insets.top && left >= insets.left &&
+          right <= innerWidth - insets.right && bottom <= innerHeight - insets.bottom;
+      }, insets));
+    } finally {
+      await page.close();
+    }
+  }
+  console.log('Portrait and landscape cutouts: sticky header, menu and dialog stay in the safe area');
+}
+
 async function checkInitialLayout(browser) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   let releaseCatalog;
@@ -394,6 +449,7 @@ async function run() {
   console.log('Chromium', browser.version());
   try {
     await checkLayouts(browser);
+    await checkSafeArea(browser);
     await checkInitialLayout(browser);
     await checkCatalogRecovery(browser);
     await checkKeyboard(browser);

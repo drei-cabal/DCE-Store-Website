@@ -2,8 +2,14 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --safe-gutter: max(var(--gutter), calc(var(--safe-side) + var(--s2)));
   --header-height: 4rem;
-  scroll-padding-block-start: calc(var(--header-height) + var(--s4));
+  --header-space: calc(var(--header-height) + var(--safe-top) + 1px);
+  scroll-padding-block-start: calc(var(--header-space) + var(--s4));
+  scroll-padding-block-end: var(--safe-bottom);
   scrollbar-width: none;
 }
 html::-webkit-scrollbar { display: none; }
@@ -25,15 +31,15 @@ img { display: block; max-inline-size: 100%; }
 :where(.hero-copy, .site-footer) :focus-visible { outline-color: var(--cyan); }
 
 .container {
-  inline-size: min(var(--content), 100% - var(--gutter) * 2);
+  inline-size: min(var(--content), 100% - var(--safe-gutter) * 2);
   margin-inline: auto;
 }
 .section { padding-block: var(--section-space); }
 .skip-link {
   position: absolute;
   z-index: 10;
-  inset: var(--s2) auto auto var(--s2);
-  transform: translateY(-150%);
+  inset: calc(var(--safe-top) + var(--s2)) auto auto calc(var(--safe-side) + var(--s2));
+  transform: translateY(calc(-100% - var(--safe-top) - var(--s2)));
   padding: var(--s3) var(--s4);
   background: var(--gold);
   color: var(--ink);
@@ -70,6 +76,7 @@ img { display: block; max-inline-size: 100%; }
   position: sticky;
   inset-block-start: 0;
   z-index: 5;
+  padding-block-start: var(--safe-top);
   border-block-end: var(--border);
   background: var(--paper);
 }
@@ -127,8 +134,8 @@ img { display: block; max-inline-size: 100%; }
   position: absolute;
   inset: 100% 0 auto;
   display: flex;
-  max-block-size: calc(100dvb - var(--header-height));
-  padding: var(--s2) var(--gutter);
+  max-block-size: calc(100dvb - var(--header-space) - var(--safe-bottom));
+  padding: var(--s2) var(--safe-gutter);
   overflow-y: auto;
   border-block-end: var(--border);
   background: var(--paper);
@@ -214,7 +221,7 @@ img { display: block; max-inline-size: 100%; }
 .shop { padding-block-start: clamp(2rem, 3.6vw, 3.25rem); }
 .shop h1 { font-size: var(--text-section); letter-spacing: -.053em; line-height: 1.04; }
 .shop[data-loading]:not(:has(.catalog-fallback)) {
-  min-block-size: max(35rem, calc(100svh - var(--header-height)));
+  min-block-size: max(35rem, calc(100svh - var(--header-space)));
 }
 .catalog-toolbar {
   display: flex;
@@ -390,7 +397,7 @@ img { display: block; max-inline-size: 100%; }
 .about-content { display: grid; gap: var(--s4); color: var(--muted); }
 .about-content p { max-inline-size: var(--measure); }
 .about-scope h3 { margin-block-end: var(--s1); color: var(--ink); font-size: var(--text); }
-.site-footer { padding-block: var(--s6); background: var(--graphite); color: var(--surface); }
+.site-footer { padding-block: var(--s6) calc(var(--s6) + var(--safe-bottom)); background: var(--graphite); color: var(--surface); }
 .footer-layout, .footer-nav { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); }
 .footer-layout { justify-content: space-between; }
 .site-footer p { margin-block-start: var(--s2); color: var(--silver); font-size: var(--text-small); }
@@ -398,9 +405,10 @@ img { display: block; max-inline-size: 100%; }
 /* Product details */
 html:has(.product-dialog[open]) { overflow: hidden; }
 .product-dialog {
-  inline-size: min(56rem, 100% - var(--s4));
-  max-block-size: calc(100% - var(--s4));
-  max-block-size: calc(100dvb - var(--s4));
+  inset-block: var(--safe-top) var(--safe-bottom);
+  inline-size: min(56rem, 100% - var(--s4) - var(--safe-side) * 2);
+  max-block-size: calc(100% - var(--s4) - var(--safe-top) - var(--safe-bottom));
+  max-block-size: calc(100dvb - var(--s4) - var(--safe-top) - var(--safe-bottom));
   padding: 0;
   overflow: hidden;
   border: var(--border);
@@ -471,7 +479,7 @@ html:has(.product-dialog[open]) { overflow: hidden; }
 }
 
 @media (width < 48rem) {
-  html:has(.navigation-fallback) { scroll-padding-block-start: calc(var(--header-height) + 6rem); }
+  html:has(.navigation-fallback) { scroll-padding-block-start: calc(var(--header-space) + 6rem); }
 }
 
 @media (min-width: 58rem) {
