@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#152a23">
+  <meta name="theme-color" content="#222222">
   <meta name="description" content="Browse DCE Store merchandise from the Department of Computing Education Student Government at the University of Mindanao.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DCE Store">
@@ -17,7 +17,7 @@
   <link rel="icon" href="./assets/store-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/store.css">
-  <script type="module" src="./js/main.js"></script>
+  <script src="./js/load-storefront.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -58,7 +58,9 @@
         <p class="result-count" role="status" aria-atomic="true"></p>
       </div>
       <p class="preview-note" id="preview-note" hidden><strong>Catalog preview.</strong> These are sample items. Ordering is closed during preview.</p>
-      <p id="catalog-message" hidden></p>
+      <p id="catalog-message" aria-live="polite">Loading merchandise…</p>
+      <a class="button button-outline catalog-recovery" id="catalog-preview-link" href="http://127.0.0.1:8000/#shop" hidden>Open local preview</a>
+      <button class="button button-outline catalog-recovery" id="catalog-reload" type="button" hidden>Reload page</button>
       <noscript><p class="catalog-fallback">Enable JavaScript to browse merchandise. The ordering guide and FAQs are available below.</p></noscript>
       <div class="product-grid" id="product-grid"></div>
     </section>

@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
 const axe = require('axe-core');
 
@@ -120,6 +121,7 @@ async function checkInitialLayout(browser) {
     });
     const position = () => page.locator('.hero').evaluate(hero => hero.getBoundingClientRect().top);
     const initialHeroTop = await position();
+    await visible(page.getByText('Loading merchandise…', { exact: true }));
     assert.ok(await page.locator('.guide').evaluate(guide => guide.getBoundingClientRect().top >= innerHeight));
     releaseCatalog();
     await visible(page.getByRole('article', { name: 'Department Shirt' }));
@@ -129,6 +131,43 @@ async function checkInitialLayout(browser) {
     releaseCatalog();
     await page.close();
   }
+}
+
+async function checkCatalogRecovery(browser) {
+  const filePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  filePage.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  try {
+    const file = pathToFileURL(path.resolve(__dirname, '../public/index.html'));
+    file.hash = 'shop';
+    await filePage.goto(file.href);
+    const preview = filePage.getByRole('link', { name: 'Open local preview' });
+    await visible(preview);
+    assert.equal(await preview.getAttribute('href'), 'http://127.0.0.1:8000/#shop');
+    assert.equal(await filePage.locator('.shop').getAttribute('data-loading'), null);
+    await filePage.getByRole('button', { name: 'Menu' }).click();
+    await visible(filePage.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Shop' }));
+    assert.deepEqual(errors, []);
+  } finally {
+    await filePage.close();
+  }
+
+  const page = await browser.newPage();
+  try {
+    await page.route('**/catalog.js', route => route.fulfill({ status: 404 }), { times: 1 });
+    await page.goto(new URL('#shop', base).href);
+    await visible(page.getByText('Merchandise couldn’t load. Reload the page to try again.', { exact: true }));
+    assert.equal(await page.locator('.shop').getAttribute('data-loading'), null);
+    await absent(page.getByRole('article'));
+    await page.getByRole('button', { name: 'Reload page' }).click();
+    await visible(page.getByRole('article', { name: 'Department Shirt' }));
+    assert.equal(await page.getByRole('article').count(), 3);
+  } finally {
+    await page.close();
+  }
+  console.log('Direct-file guidance and recovery after a failed catalog request: pass');
 }
 
 async function checkKeyboard(browser) {
@@ -292,6 +331,7 @@ async function run() {
   try {
     await checkLayouts(browser);
     await checkInitialLayout(browser);
+    await checkCatalogRecovery(browser);
     await checkKeyboard(browser);
     await checkOrderStates(browser);
     const noJs = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });

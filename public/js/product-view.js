@@ -50,7 +50,7 @@ function orderControls(item) {
   const status = element('span', 'status');
   const action = element('div', 'order-action');
   const note = element('p', 'order-note');
-  const link = element('a', 'button', 'Order Now');
+  const link = element('a', 'button button-accent', 'Order Now');
   const arrow = element('span', '', '↗');
   arrow.setAttribute('aria-hidden', 'true');
   link.append(arrow);

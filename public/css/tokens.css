@@ -1,26 +1,28 @@
 :root {
   color-scheme: light;
-  --paper: #f8f8f3;
+  --paper: #f6f6f7;
   --surface: #fff;
-  --soft: #eef0e8;
-  --ink: #18261f;
-  --muted: #4e5c52;
-  --line: #ccd3c9;
-  --control-line: #758176;
-  --forest: #152a23;
-  --forest-hover: #243e33;
-  --on-dark: #e6ece6;
-  --accent: #d8fa78;
-  --accent-hover: #ecffa9;
-  --focus: #356251;
-  --preview-bg: #eaf0da;
-  --preview-ink: #32451f;
+  --soft: #efeff0;
+  --ink: #191919;
+  --muted: #535359;
+  --line: #d2d2d5;
+  --control-line: #74747b;
+  --graphite: #222222;
+  --graphite-hover: #37373a;
+  --silver: #c7c6c9;
+  --line-dark: #76767b;
+  --gold: #f4c430;
+  --gold-hover: #ffda62;
+  --cyan: #00c7d0;
+  --focus: #00696e;
+  --preview-bg: #e7f6f6;
+  --preview-ink: #18494d;
   --open-bg: #e1f1de;
   --open-ink: #214b31;
   --soon-bg: #fcf0d6;
   --soon-ink: #5d4318;
-  --closed-bg: #e9ece7;
-  --closed-ink: #414f45;
+  --closed-bg: #e9e9ec;
+  --closed-ink: #424247;
   --unavailable-bg: #f6e8e1;
   --unavailable-ink: #644038;
 
@@ -54,6 +56,7 @@
   --target: 2.75rem;
   --radius: .25rem;
   --border: 1px solid var(--line);
-  --shadow-dialog: 0 1rem 4rem #142a2340;
+  --shadow-dialog: 0 1rem 4rem #22222240;
+  --backdrop: #141414d9;
   --duration: 160ms;
 }

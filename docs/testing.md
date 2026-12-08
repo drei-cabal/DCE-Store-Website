@@ -2,6 +2,8 @@
 
 Tested locally on Windows on December 8, 2026. Browser automation used Chrome 158, Playwright Core 1.65.2 and axe-core 4.14.1.
 
+The CyberWolves palette was verified with the browser suite against Wrangler's local preview. Additional checks confirmed the selected filter underline, visible keyboard focus on light and dark surfaces, gold Browse merchandise and Order Now controls, and delivery of all six updated WebP assets. The screenshots show the current palette. The Lighthouse table records the earlier modernization audit.
+
 ## Results
 
 | Check | Result |
@@ -9,6 +11,7 @@ Tested locally on Windows on December 8, 2026. Browser automation used Chrome 15
 | Catalog rules | Six Node tests passed for responder paths, editor and invalid URLs, strict preview mode, opening prerequisites, Manila deadlines, invalid data, and PHP prices. |
 | Responsive layout | Chromium passed at 320, 360, 390, 430, 768, 1024, 1440 and 1920 CSS px with no page-level horizontal overflow. The grid showed one, two or three columns at the expected widths. Filters measured at least 44 px high. |
 | Delayed catalog | The hero stayed in place while the catalog module response was held on a 390 px screen. The guide started below the first viewport before and after catalog initialization. |
+| Catalog recovery | Opening the HTML directly showed the local preview link. Following it opened all three sample products. An HTTP catalog failure showed a reload button and the catalog rendered after retrying. |
 | Navigation and accessibility | Keyboard checks covered the skip link, mobile menu, Escape, fragment focus, filter selection and reset, dialog focus and return, native FAQ disclosure, and reduced motion. The dialog's accessibility tree exposed its name, heading and price. Axe reported zero selected WCAG violations on the 390 px catalog, 1440 px catalog, and 390 px product dialog. |
 | Functional catalog | Verified three supplied previews, all five availability labels, empty catalog, category filters and counts, product detail fields, multiple images, missing and broken images, unknown prices, invalid and missing order URLs, guarded preview, and short and long allowed responder URLs. The test exercised opening a new tab via a local simulated Google Forms response. |
 | Console, network and fallback | No unexpected browser console errors or third-party requests on the supplied preview across tested widths. With scripting disabled, the navigation and catalog fallback remained visible. |

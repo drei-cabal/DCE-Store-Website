@@ -5,7 +5,8 @@
 | `public/index.html` | Navigation, hero and catalog structure, guide, FAQs, footer and share metadata |
 | `public/catalog.js` | Officer-editable merchandise records and preview switch |
 | `public/css/tokens.css`, `public/css/store.css` | Shared design values, component styles and responsiveness |
-| `public/js/main.js` | Initialize navigation, choose hero artwork and start the catalog |
+| `public/js/load-storefront.js` | Initialize navigation, load the storefront modules and offer recovery when loading fails |
+| `public/js/main.js` | Choose hero artwork and start the catalog |
 | `public/js/catalog-model.js` | Validate records, recognize responder URLs, format values, and determine whether ordering is open |
 | `public/js/catalog-view.js` | Mount product cards once, filter them in place, announce the result count and refresh dated order states |
 | `public/js/product-view.js` | Build product cards and dialog contents, handle image fallback and share order controls across both surfaces |

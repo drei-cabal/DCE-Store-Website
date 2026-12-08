@@ -12,7 +12,7 @@ Install Node.js 24 with npm. From the repository root, start Wrangler's local se
 npx.cmd wrangler dev --port 8000
 ```
 
-Use `npx` on macOS or Linux. Open the storefront over HTTP so browser module imports work. Stop the server with **Ctrl+C**. [Local storefront](http://127.0.0.1:8000/)
+Use `npx` on macOS or Linux. Open the local storefront over HTTP to load the merchandise catalog. If you double-clicked `public/index.html`, start Wrangler and use **Open local preview** under Merchandise. Stop the server with **Ctrl+C**. [Local storefront](http://127.0.0.1:8000/#shop)
 
 ## Deploy to Cloudflare Workers from GitHub
 
