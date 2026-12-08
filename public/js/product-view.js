@@ -201,7 +201,7 @@ export function setupProductDetails(dialog) {
       content.replaceChildren(copy);
       if (gallery.childElementCount) content.append(gallery);
       dialog.showModal();
-      dialog.scrollTop = 0;
+      content.scrollTop = 0;
       title.focus({ preventScroll: true });
     },
     refresh(item = activeItem) {

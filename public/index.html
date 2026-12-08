@@ -22,17 +22,19 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" id="home" tabindex="-1">
+    <noscript><span class="navigation-fallback" hidden></span></noscript>
     <div class="container header-layout">
-      <a class="wordmark" href="#home"><span class="wordmark-symbol" aria-hidden="true">/&gt;</span> DCE Store</a>
+      <a class="wordmark" href="./index.html"><span class="wordmark-symbol" aria-hidden="true">/&gt;</span> DCE Store</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         Menu
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
       </button>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#shop">Shop</a>
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="./shop.html">Shop</a>
         <a href="#how">How to Order</a>
         <a href="#faq">FAQs</a>
+        <a href="#about">About</a>
       </nav>
     </div>
   </header>
@@ -42,27 +44,13 @@
       <div class="hero-copy">
         <p class="eyebrow">University of Mindanao <span aria-hidden="true">/</span> DCE–DSG</p>
         <h1 id="hero-title">Made for <em>DCE.</em></h1>
-        <p class="hero-description">Department merchandise from the Department of Computing Education Student Government.</p>
-        <a class="button button-accent" href="#shop">Browse merchandise <span aria-hidden="true">↘</span></a>
+        <p class="hero-description">Apparel and accessories from the DCE Student Government.</p>
+        <a class="button button-accent" id="shop" href="./shop.html">Browse merchandise <span aria-hidden="true">↘</span></a>
       </div>
       <figure class="hero-art" id="hero-art">
         <span class="hero-pattern" aria-hidden="true">&lt;DCE&gt;</span>
         <figcaption class="hero-caption" hidden></figcaption>
       </figure>
-    </section>
-
-    <section class="section container shop" aria-labelledby="shop" data-loading>
-      <h2 id="shop" tabindex="-1">Merchandise</h2>
-      <div class="catalog-toolbar" hidden>
-        <div class="category-filters" role="group" aria-label="Filter by category" hidden></div>
-        <p class="result-count" role="status" aria-atomic="true"></p>
-      </div>
-      <p class="preview-note" id="preview-note" hidden><strong>Catalog preview.</strong> These are sample items. Ordering is closed during preview.</p>
-      <p id="catalog-message" aria-live="polite">Loading merchandise…</p>
-      <a class="button button-outline catalog-recovery" id="catalog-preview-link" href="http://127.0.0.1:8000/#shop" hidden>Open local preview</a>
-      <button class="button button-outline catalog-recovery" id="catalog-reload" type="button" hidden>Reload page</button>
-      <noscript><p class="catalog-fallback">Enable JavaScript to browse merchandise. The ordering guide and FAQs are available below.</p></noscript>
-      <div class="product-grid" id="product-grid"></div>
     </section>
 
     <section class="guide section" aria-labelledby="how">
@@ -107,29 +95,31 @@
         <details><summary>Who can help with my order?</summary><p>Reach out to the Department of Computing Education Student Government officers through the department’s official channels.</p></details>
       </div>
     </section>
+    <section class="section container about" aria-labelledby="about">
+      <h2 id="about" tabindex="-1">About DCE Store</h2>
+      <div class="about-content">
+        <p>DCE Store is the merchandise catalog of the Department of Computing Education Student Government at the University of Mindanao. It brings product details, availability, and ordering instructions together in one place.</p>
+        <div class="about-scope">
+          <h3>Scope and disclaimer</h3>
+          <p>This website is for browsing merchandise and finding official order links. It does not accept orders or payments, verify receipts, or track fulfillment. When ordering is open, use the official Google Form linked on the product and follow the payment and claiming instructions for that campaign. Sample listings are for preview only.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-layout">
       <div>
-        <a class="wordmark" href="#home"><span class="wordmark-symbol" aria-hidden="true">/&gt;</span> DCE Store</a>
+        <a class="wordmark" href="./index.html"><span class="wordmark-symbol" aria-hidden="true">/&gt;</span> DCE Store</a>
         <p>Department Student Government<br>Department of Computing Education<br>University of Mindanao</p>
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="#shop">Shop</a>
+        <a href="./shop.html">Shop</a>
         <a href="#how">How to Order</a>
         <a href="#faq">FAQs</a>
+        <a href="#about">About</a>
       </nav>
     </div>
   </footer>
-
-  <dialog class="product-dialog" id="product-details" aria-labelledby="product-details-title">
-    <div class="dialog-top">
-      <form method="dialog">
-        <button class="button button-outline" type="submit">Close <span aria-hidden="true">×</span></button>
-      </form>
-    </div>
-    <div class="dialog-content"></div>
-  </dialog>
 </body>
 </html>

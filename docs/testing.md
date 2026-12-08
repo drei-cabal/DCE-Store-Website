@@ -2,7 +2,7 @@
 
 Tested locally on Windows on December 8, 2026. Browser automation used Chrome 158, Playwright Core 1.65.2 and axe-core 4.14.1.
 
-The CyberWolves palette was verified with the browser suite against Wrangler's local preview. Additional checks confirmed the selected filter underline, visible keyboard focus on light and dark surfaces, gold Browse merchandise and Order Now controls, and delivery of all six updated WebP assets. The screenshots show the current palette. The Lighthouse table records the earlier modernization audit.
+The CyberWolves palette, Home and Shop routes, and sticky header were verified against Wrangler’s local preview. The screenshots show the current layout.
 
 ## Results
 
@@ -10,30 +10,54 @@ The CyberWolves palette was verified with the browser suite against Wrangler's l
 | --- | --- |
 | Catalog rules | Six Node tests passed for responder paths, editor and invalid URLs, strict preview mode, opening prerequisites, Manila deadlines, invalid data, and PHP prices. |
 | Responsive layout | Chromium passed at 320, 360, 390, 430, 768, 1024, 1440 and 1920 CSS px with no page-level horizontal overflow. The grid showed one, two or three columns at the expected widths. Filters measured at least 44 px high. |
-| Delayed catalog | The hero stayed in place while the catalog module response was held on a 390 px screen. The guide started below the first viewport before and after catalog initialization. |
+| Home and Shop navigation | Browse merchandise opened the separate Shop page. The header stayed pinned while the page scrolled with the viewport scrollbar hidden. The About anchor remained visible below the header. |
+| Delayed catalog | The Merchandise heading stayed in place while the catalog module response was held on a 390 px screen. The footer started below the first viewport during loading. |
 | Catalog recovery | Opening the HTML directly showed the local preview link. Following it opened all three sample products. An HTTP catalog failure showed a reload button and the catalog rendered after retrying. |
 | Navigation and accessibility | Keyboard checks covered the skip link, mobile menu, Escape, fragment focus, filter selection and reset, dialog focus and return, native FAQ disclosure, and reduced motion. The dialog's accessibility tree exposed its name, heading and price. Axe reported zero selected WCAG violations on the 390 px catalog, 1440 px catalog, and 390 px product dialog. |
 | Functional catalog | Verified three supplied previews, all five availability labels, empty catalog, category filters and counts, product detail fields, multiple images, missing and broken images, unknown prices, invalid and missing order URLs, guarded preview, and short and long allowed responder URLs. The test exercised opening a new tab via a local simulated Google Forms response. |
 | Console, network and fallback | No unexpected browser console errors or third-party requests on the supplied preview across tested widths. With scripting disabled, the navigation and catalog fallback remained visible. |
-| Static hosting | Cloudflare Miniflare served the staged HTML, modules, CSS, WebP and social JPEG with the expected MIME types and security headers. Documentation, the README, and the raw `_headers` file returned 404. Wrangler 4.171.1 dry-run was blocked when the bundler could not read an ancestor directory in this Windows sandbox. |
+| Static hosting | Cloudflare’s local runtime served Home, Shop and the shared assets with the expected headers. Documentation, the README, and the raw `_headers` file returned 404 in the earlier static asset check. Wrangler 4.171.1 read 24 public files and completed a deployment dry run. |
 
-The original collection section began at page offset 874 px at 320 px wide. The redesigned section began at 535 px in the same-width check. The original hero was 644 px tall, compared with 454 px after the redesign.
+At 320 CSS px, the collection section began at page offset 874 px on the original site, 535 px after the initial redesign, and 462 px after the performance update.
 
 ## Lighthouse laboratory results
 
-Lighthouse 13.7.0 audited the staged local HTTP site using the mobile and desktop presets. Scores are out of 100.
+Lighthouse 13.7.0 ran three cold navigations per preset and revision on the local Wrangler site before Home and Shop were separated. The table shows medians from that earlier single-page comparison. LCP measures when the largest visible content finishes rendering. [web.dev Core Web Vitals](https://web.dev/articles/vitals)
 
-| Preset | Performance | Accessibility | Best practices | SEO | LCP | CLS | Total blocking time |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mobile | 100 | 100 | 100 | 100 | 1.6 s | 0 | 10 ms |
-| Desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | 0 ms |
+| Metric | Mobile before | Mobile after | Desktop before | Desktop after |
+| --- | ---: | ---: | ---: | ---: |
+| Performance | 100 | 100 | 100 | 100 |
+| Accessibility | 100 | 100 | 100 | 100 |
+| Best practices | 100 | 100 | 100 | 100 |
+| SEO | 100 | 100 | 100 | 100 |
+| Largest Contentful Paint | 1.66 s | 1.36 s | 0.50 s | 0.48 s |
+| Cumulative Layout Shift | 0 | 0 | 0 | 0 |
+| Total blocking time | 10 ms | 14 ms | 0 ms | 0 ms |
 
-These scores are from controlled local tests. Both presets transferred about 123 KiB. Total blocking time is a lab diagnostic. Real-user Core Web Vitals, including INP, require field measurements. Device testing, testing with assistive technology such as NVDA or VoiceOver, public hosting, Facebook or Messenger preview verification, and real official form access remain pending. Automated scans and tested interactions cover a subset of WCAG conformance.
+Total transferred bytes were about 84 KiB in both versions. The homepage preloads its catalog modules through an HTTP Link header, so the browser can fetch them in parallel. The LCP image still depends on the catalog’s choice of preview or featured artwork. Real-user Core Web Vitals, device testing, testing with assistive technology, public hosting and real official form access remain pending. [MDN module preload](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/modulepreload)
+
+## Simulated mobile shopping
+
+Before Home and Shop were separated, Chromium ran three cold visits at 390 × 720 CSS px with 4× CPU slowdown, 150 ms simulated latency, and 1.6 Mbps download throughput. A separate 390 × 600 scenario used a long product description to test scrolling and Close.
+
+| Check | Before | After |
+| --- | --- | --- |
+| First card added to the page, median | 1.70 s | 1.38 s |
+| Catalog request start, median | 1.33 s | 0.24 s |
+| First product photo visible before scrolling | No, photo starts at 753 px | Yes, photo starts at 685 px |
+| Browse merchandise reaches the catalog | Pass | Pass |
+| Category filter and reset update the result count | Pass | Pass |
+| Preview details open and close | Pass | Pass |
+| Close remains visible after scrolling long details | Fail | Pass |
+
+The five usability checks scored **3/5 before and 5/5 after**. The rating is task-based and comes from the simulation.
 
 ## Screenshots
 
-- [Desktop storefront, 1440 px](screenshots/desktop.jpg)
-- [Mobile storefront, 390 px](screenshots/mobile.jpg)
+- [Desktop home, 1440 px](screenshots/desktop.jpg)
+- [Mobile home, 390 px](screenshots/mobile.jpg)
+- [Desktop shop, 1440 px](screenshots/shop-desktop.jpg)
+- [Mobile shop, 390 px](screenshots/shop-mobile.jpg)
 - [Mobile product details, 390 px](screenshots/mobile-details.jpg)
 
 ## Repeat the browser checks

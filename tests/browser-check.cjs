@@ -6,6 +6,7 @@ const { chromium } = require('playwright-core');
 const axe = require('axe-core');
 
 const base = process.env.DCE_TEST_URL || 'http://127.0.0.1:4173/';
+const shopPage = new URL('shop.html', base).href;
 const screenshots = process.env.DCE_SCREENSHOTS;
 const widths = [320, 360, 390, 430, 768, 1024, 1440, 1920];
 const approvedPhoto = { src: 'assets/products/approved.webp', alt: 'Front of the example shirt', width: 720, height: 480 };
@@ -64,19 +65,38 @@ async function checkLayouts(browser) {
 
   for (const width of widths) {
     await page.setViewportSize({ width, height: width >= 768 ? 900 : 844 });
-    const response = await page.goto(base);
-    assert.equal(response.status(), 200);
+    assert.equal((await page.goto(base)).status(), 200);
     await visible(page.getByText('Illustrative artwork', { exact: true }));
+    await absent(page.getByRole('article'));
+    await visible(page.getByRole('heading', { name: 'About DCE Store' }));
+    if (width === 390 || width === 1440) {
+      await page.evaluate(() => window.scrollTo(0, 180));
+      assert.ok(await page.evaluate(() => window.scrollY > 0));
+      assert.equal(await page.locator('.site-header').evaluate(header => Math.round(header.getBoundingClientRect().top)), 0);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      if (screenshots) {
+        fs.mkdirSync(screenshots, { recursive: true });
+        await page.screenshot({
+          path: path.join(screenshots, width === 390 ? 'mobile.jpg' : 'desktop.jpg'),
+          fullPage: true, quality: 87, animations: 'disabled'
+        });
+      }
+      await runAxe(page, width + 'px home');
+    }
+    await page.getByRole('link', { name: 'Browse merchandise' }).click();
+    await page.waitForURL(/\/shop(?:\.html)?$/);
+    await visible(page.getByRole('article', { name: 'Department Shirt' }));
     assert.equal(await page.getByRole('article').count(), 3);
 
     const layout = await page.evaluate(() => ({
       outerWidth: document.documentElement.scrollWidth,
-      heroHeight: Math.round(document.querySelector('.hero').getBoundingClientRect().height),
       shopTop: Math.round(document.querySelector('.shop').getBoundingClientRect().top),
+      scrollbar: getComputedStyle(document.documentElement).scrollbarWidth,
       columns: getComputedStyle(document.querySelector('.product-grid')).gridTemplateColumns.split(' ').length,
       filterHeights: [...document.querySelectorAll('.category-filters button')].map(button => button.getBoundingClientRect().height)
     }));
     assert.equal(layout.outerWidth, width, width + 'px horizontal scroll');
+    assert.equal(layout.scrollbar, 'none');
     assert.equal(layout.columns, width < 608 ? 1 : width < 928 ? 2 : 3);
     assert.ok(layout.filterHeights.every(height => height >= 44));
     if (width < 768) await visible(page.getByRole('button', { name: 'Menu' }));
@@ -88,11 +108,16 @@ async function checkLayouts(browser) {
         await image.scrollIntoViewIfNeeded();
         await image.evaluate(photo => photo.decode());
       }
+      if (width === 390) {
+        await page.evaluate(() => window.scrollTo(0, 180));
+        assert.ok(await page.evaluate(() => window.scrollY > 0));
+        assert.equal(await page.locator('.site-header').evaluate(header => Math.round(header.getBoundingClientRect().top)), 0);
+      }
       await page.evaluate(() => window.scrollTo(0, 0));
       if (screenshots) {
         fs.mkdirSync(screenshots, { recursive: true });
         await page.screenshot({
-          path: path.join(screenshots, width === 390 ? 'mobile.jpg' : 'desktop.jpg'),
+          path: path.join(screenshots, width === 390 ? 'shop-mobile.jpg' : 'shop-desktop.jpg'),
           fullPage: true, quality: 87, animations: 'disabled'
         });
       }
@@ -114,19 +139,19 @@ async function checkInitialLayout(browser) {
     await route.continue();
   });
   try {
-    await page.goto(base, { waitUntil: 'commit' });
+    await page.goto(shopPage, { waitUntil: 'commit' });
     await page.waitForFunction(() => {
-      const hero = document.querySelector('.hero');
-      return hero && getComputedStyle(hero).display === 'grid';
+      const header = document.querySelector('.site-header');
+      return header && getComputedStyle(header).position === 'sticky';
     });
-    const position = () => page.locator('.hero').evaluate(hero => hero.getBoundingClientRect().top);
-    const initialHeroTop = await position();
+    const position = () => page.getByRole('heading', { name: 'Merchandise' }).evaluate(heading => heading.getBoundingClientRect().top);
+    const initialHeadingTop = await position();
     await visible(page.getByText('Loading merchandise…', { exact: true }));
-    assert.ok(await page.locator('.guide').evaluate(guide => guide.getBoundingClientRect().top >= innerHeight));
+    assert.ok(await page.locator('.site-footer').evaluate(footer => footer.getBoundingClientRect().top >= innerHeight - 1));
     releaseCatalog();
     await visible(page.getByRole('article', { name: 'Department Shirt' }));
-    assert.equal(await position(), initialHeroTop);
-    console.log('Delayed catalog: stable header and hero placement, guide below the first viewport');
+    assert.equal(await position(), initialHeadingTop);
+    console.log('Delayed catalog: stable heading and footer below the first viewport');
   } finally {
     releaseCatalog();
     await page.close();
@@ -140,12 +165,12 @@ async function checkCatalogRecovery(browser) {
     if (message.type() === 'error') errors.push(message.text());
   });
   try {
-    const file = pathToFileURL(path.resolve(__dirname, '../public/index.html'));
+    const file = pathToFileURL(path.resolve(__dirname, '../public/shop.html'));
     file.hash = 'shop';
     await filePage.goto(file.href);
     const preview = filePage.getByRole('link', { name: 'Open local preview' });
     await visible(preview);
-    assert.equal(await preview.getAttribute('href'), 'http://127.0.0.1:8000/#shop');
+    assert.equal(await preview.getAttribute('href'), 'http://127.0.0.1:8000/shop');
     assert.equal(await filePage.locator('.shop').getAttribute('data-loading'), null);
     await filePage.getByRole('button', { name: 'Menu' }).click();
     await visible(filePage.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Shop' }));
@@ -156,11 +181,12 @@ async function checkCatalogRecovery(browser) {
 
   const page = await browser.newPage();
   try {
-    await page.route('**/catalog.js', route => route.fulfill({ status: 404 }), { times: 1 });
-    await page.goto(new URL('#shop', base).href);
+    await page.route('**/catalog.js', route => route.fulfill({ status: 404 }));
+    await page.goto(shopPage);
     await visible(page.getByText('Merchandise couldn’t load. Reload the page to try again.', { exact: true }));
     assert.equal(await page.locator('.shop').getAttribute('data-loading'), null);
     await absent(page.getByRole('article'));
+    await page.unroute('**/catalog.js');
     await page.getByRole('button', { name: 'Reload page' }).click();
     await visible(page.getByRole('article', { name: 'Department Shirt' }));
     assert.equal(await page.getByRole('article').count(), 3);
@@ -168,6 +194,37 @@ async function checkCatalogRecovery(browser) {
     await page.close();
   }
   console.log('Direct-file guidance and recovery after a failed catalog request: pass');
+}
+
+async function checkLongDetails(browser) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, isMobile: true });
+  try {
+    await replaceCatalog(page, [{
+      ...fixture, description: 'Sample merchandise details. '.repeat(90)
+    }], true);
+    await page.goto(shopPage);
+    const trigger = page.getByRole('button', { name: 'View Details: Example Shirt' });
+    await trigger.tap();
+    const dialog = page.getByRole('dialog');
+    const close = dialog.getByRole('button', { name: /Close/ });
+    const content = dialog.locator('.dialog-content');
+    const scrolled = await content.evaluate(panel => {
+      panel.scrollTop = panel.scrollHeight;
+      return panel.scrollTop > 0;
+    });
+    assert.equal(scrolled, true);
+    assert.equal(await close.evaluate(button => {
+      const bounds = button.getBoundingClientRect();
+      const dialogBounds = button.closest('dialog').getBoundingClientRect();
+      return bounds.top >= dialogBounds.top && bounds.bottom <= dialogBounds.bottom;
+    }), true);
+    await close.tap();
+    await dialog.waitFor({ state: 'hidden' });
+    assert.equal(await trigger.evaluate(button => document.activeElement === button), true);
+  } finally {
+    await page.close();
+  }
+  console.log('Long mobile details scroll while Close stays available and restores focus');
 }
 
 async function checkKeyboard(browser) {
@@ -192,9 +249,9 @@ async function checkKeyboard(browser) {
   await page.keyboard.press('Space');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Shop' }).focus();
   await page.keyboard.press('Enter');
-  assert.equal(new URL(page.url()).hash, '#shop');
+  await page.waitForURL(/\/shop(?:\.html)?$/);
   assert.equal(await menu.getAttribute('aria-expanded'), 'false');
-  assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Merchandise');
+  await visible(page.getByRole('heading', { name: 'Merchandise' }));
 
   const accessories = page.getByRole('button', { name: 'Accessories' });
   await accessories.focus();
@@ -230,11 +287,17 @@ async function checkKeyboard(browser) {
   await trigger.click();
   await dialog.getByRole('button', { name: /Close/ }).click();
   await dialog.waitFor({ state: 'hidden' });
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.product-media img')).transitionDuration), '0s');
+  await page.getByRole('navigation', { name: 'Footer navigation' }).getByRole('link', { name: 'About' }).click();
+  await page.waitForURL(new URL('#about', base).href);
+  const about = page.getByRole('heading', { name: 'About DCE Store' });
+  assert.ok(await about.evaluate(heading => heading.getBoundingClientRect().top >=
+    document.querySelector('.site-header').getBoundingClientRect().bottom));
+  await visible(page.getByText(/It does not accept orders or payments/));
   const faq = page.getByText('Which email address should I use?', { exact: true });
   await faq.focus();
   await page.keyboard.press('Space');
   await visible(page.getByText(/^Use your official @umindanao/));
-  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.product-media img')).transitionDuration), '0s');
   await page.close();
   console.log('Keyboard, menu, filtering, reset, dialog focus and Escape, FAQs, reduced motion: pass');
 }
@@ -242,7 +305,7 @@ async function checkKeyboard(browser) {
 async function checkOrderStates(browser) {
   const previewPage = await browser.newPage();
   await replaceCatalog(previewPage, [fixture], true);
-  await previewPage.goto(base);
+  await previewPage.goto(shopPage);
   await visible(previewPage.getByText('Catalog preview.'));
   await visible(previewPage.getByRole('article').getByText('Preview', { exact: true }));
   await absent(previewPage.locator('a[href*="google.com/forms"], a[href*="forms.gle"]'));
@@ -267,9 +330,10 @@ async function checkOrderStates(browser) {
   ], false);
   await page.context().route(form, route => route.fulfill({ body: 'Local form navigation fixture.' }));
   await page.goto(base);
+  await visible(page.getByText('Featured: Example Shirt', { exact: true }));
+  await page.goto(shopPage);
   const open = page.getByRole('article', { name: fixture.name, exact: true });
   await visible(open.getByText('Open for Orders', { exact: true }));
-  await visible(page.getByText('Featured: Example Shirt', { exact: true }));
   await visible(open.getByText('₱375.00'));
   const link = open.getByRole('link', { name: /^Order Now/ });
   assert.equal(await link.getAttribute('href'), form);
@@ -317,7 +381,7 @@ async function checkOrderStates(browser) {
 
   const empty = await browser.newPage();
   await replaceCatalog(empty, [], false);
-  await empty.goto(base);
+  await empty.goto(shopPage);
   await visible(empty.getByText('No merchandise is listed right now.', { exact: false }));
   assert.equal(await empty.getByRole('status').textContent(), '0 items');
   await absent(empty.getByRole('article'));
@@ -333,9 +397,10 @@ async function run() {
     await checkInitialLayout(browser);
     await checkCatalogRecovery(browser);
     await checkKeyboard(browser);
+    await checkLongDetails(browser);
     await checkOrderStates(browser);
     const noJs = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
-    await noJs.goto(base);
+    await noJs.goto(shopPage);
     await visible(noJs.getByRole('navigation', { name: 'Main navigation' }));
     const fallback = noJs.locator('.catalog-fallback');
     await visible(fallback);

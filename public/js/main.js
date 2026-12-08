@@ -1,6 +1,5 @@
 import { previewMode, products } from '../catalog.js';
 import { normalizeCatalog } from './catalog-model.js';
-import { mountCatalog } from './catalog-view.js';
 import { createImage } from './product-view.js';
 
 function renderHero(catalog, isPreview) {
@@ -34,4 +33,3 @@ function renderHero(catalog, isPreview) {
 const isPreview = previewMode !== false;
 const catalog = normalizeCatalog(products, isPreview);
 renderHero(catalog, isPreview);
-mountCatalog(catalog, isPreview);

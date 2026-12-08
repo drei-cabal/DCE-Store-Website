@@ -31,6 +31,13 @@
 
   const message = document.querySelector('#catalog-message');
 
+  if (!message) {
+    if (window.location.protocol !== 'file:' && document.querySelector('#hero-art')) {
+      import('./main.js').catch(error => console.error('The homepage artwork failed to load.', error));
+    }
+    return;
+  }
+
   function showRecovery(text, control) {
     message.closest('.shop').removeAttribute('data-loading');
     message.hidden = false;
@@ -44,7 +51,7 @@
     return;
   }
 
-  import('./main.js').catch(error => {
+  import('./shop.js').catch(error => {
     console.error('The merchandise catalog failed to load.', error);
     const reload = document.querySelector('#catalog-reload');
     reload.addEventListener('click', () => window.location.reload());

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-PH" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#222222">
+  <meta name="description" content="Browse DCE Store merchandise from the Department of Computing Education Student Government at the University of Mindanao.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DCE Store">
+  <meta property="og:title" content="Shop | DCE Store">
+  <meta property="og:description" content="Explore department apparel and accessories, and find official ordering information.">
+  <meta property="og:image" content="./assets/store-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DCE Store wordmark with University of Mindanao and DCE Student Government identification">
+  <title>Shop | DCE Store</title>
+  <link rel="icon" href="./assets/store-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/store.css">
+  <script src="./js/load-storefront.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="home" tabindex="-1">
+    <noscript><span class="navigation-fallback" hidden></span></noscript>
+    <div class="container header-layout">
+      <a class="wordmark" href="./index.html"><span class="wordmark-symbol" aria-hidden="true">/&gt;</span> DCE Store</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./shop.html" aria-current="page">Shop</a>
+        <a href="./index.html#how">How to Order</a>
+        <a href="./index.html#faq">FAQs</a>
+        <a href="./index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section container shop" aria-labelledby="shop" data-loading>
+      <h1 id="shop" tabindex="-1">Merchandise</h1>
+      <div class="catalog-toolbar" hidden>
+        <div class="category-filters" role="group" aria-label="Filter by category" hidden></div>
+        <p class="result-count" role="status" aria-atomic="true"></p>
+      </div>
+      <p class="preview-note" id="preview-note" hidden><strong>Catalog preview.</strong> These are sample items. Ordering is closed during preview.</p>
+      <p id="catalog-message" aria-live="polite">Loading merchandise…</p>
+      <a class="button button-outline catalog-recovery" id="catalog-preview-link" href="http://127.0.0.1:8000/shop" hidden>Open local preview</a>
+      <button class="button button-outline catalog-recovery" id="catalog-reload" type="button" hidden>Reload page</button>
+      <noscript><p class="catalog-fallback">Enable JavaScript to browse merchandise. The ordering guide and FAQs are available on the home page.</p></noscript>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div>
+        <a class="wordmark" href="./index.html"><span class="wordmark-symbol" aria-hidden="true">/&gt;</span> DCE Store</a>
+        <p>Department Student Government<br>Department of Computing Education<br>University of Mindanao</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="./shop.html">Shop</a>
+        <a href="./index.html#how">How to Order</a>
+        <a href="./index.html#faq">FAQs</a>
+        <a href="./index.html#about">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="product-dialog" id="product-details" aria-labelledby="product-details-title">
+    <div class="dialog-top">
+      <form method="dialog">
+        <button class="button button-outline" type="submit">Close <span aria-hidden="true">×</span></button>
+      </form>
+    </div>
+    <div class="dialog-content"></div>
+  </dialog>
+</body>
+</html>

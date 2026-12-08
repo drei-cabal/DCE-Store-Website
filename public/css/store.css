@@ -1,13 +1,20 @@
 /* Base and controls */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-padding-block-start: var(--s4); }
+html {
+  --header-height: 4rem;
+  scroll-padding-block-start: calc(var(--header-height) + var(--s4));
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar { display: none; }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font: var(--text)/1.55 var(--font);
 }
+body:has(.shop) { display: flex; min-block-size: 100svh; flex-direction: column; }
+main:has(.shop) { flex: 1; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
 h2 { font-size: var(--text-section); letter-spacing: -.053em; line-height: 1.04; }
 h3 { line-height: 1.2; }
@@ -59,13 +66,19 @@ img { display: block; max-inline-size: 100%; }
 .button-outline:hover { background: var(--soft); }
 
 /* Header and hero */
-.site-header { border-block-end: var(--border); }
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  border-block-end: var(--border);
+  background: var(--paper);
+}
 .header-layout {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  min-block-size: 4rem;
+  min-block-size: var(--header-height);
   gap: 0 var(--s4);
 }
 .wordmark {
@@ -110,11 +123,18 @@ img { display: block; max-inline-size: 100%; }
   gap: 0 var(--s5);
   padding-block-end: var(--s2);
 }
-.menu-toggle[aria-expanded="true"] + .site-nav,
-body:has(.catalog-fallback) .site-nav {
+.menu-toggle[aria-expanded="true"] + .site-nav {
+  position: absolute;
+  inset: 100% 0 auto;
   display: flex;
+  max-block-size: calc(100dvb - var(--header-height));
+  padding: var(--s2) var(--gutter);
+  overflow-y: auto;
+  border-block-end: var(--border);
+  background: var(--paper);
 }
-body:has(.catalog-fallback) .menu-toggle { display: none; }
+.site-header:has(.navigation-fallback) .site-nav { display: flex; }
+.site-header:has(.navigation-fallback) .menu-toggle { display: none; }
 .site-nav a, .footer-nav a {
   display: inline-flex;
   min-block-size: var(--target);
@@ -125,7 +145,10 @@ body:has(.catalog-fallback) .menu-toggle { display: none; }
   font-weight: var(--weight-bold);
   text-decoration: none;
 }
-.site-nav a:hover, .footer-nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.site-nav a:hover, .site-nav a[aria-current="page"], .footer-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
 
 .hero { display: grid; margin-block-start: var(--s4); }
 .hero-copy {
@@ -189,7 +212,10 @@ body:has(.catalog-fallback) .menu-toggle { display: none; }
 
 /* Catalog and product cards */
 .shop { padding-block-start: clamp(2rem, 3.6vw, 3.25rem); }
-.shop[data-loading]:not(:has(.catalog-fallback)) { min-block-size: 35rem; }
+.shop h1 { font-size: var(--text-section); letter-spacing: -.053em; line-height: 1.04; }
+.shop[data-loading]:not(:has(.catalog-fallback)) {
+  min-block-size: max(35rem, calc(100svh - var(--header-height)));
+}
 .catalog-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -330,7 +356,7 @@ body:has(.catalog-fallback) .menu-toggle { display: none; }
 }
 .steps svg { color: var(--cyan); }
 .steps p { grid-column: 2; font-size: var(--text-small); }
-.faq { display: grid; gap: var(--s6); }
+.faq, .about { display: grid; gap: var(--s6); }
 .faq h2 { max-inline-size: 12ch; }
 .faq-list { border-block-start: var(--border); }
 .faq details { border-block-end: var(--border); }
@@ -365,6 +391,11 @@ body:has(.catalog-fallback) .menu-toggle { display: none; }
   color: var(--muted);
   overflow-wrap: anywhere;
 }
+.about { border-block-start: var(--border); }
+.about-content { display: grid; gap: var(--s4); color: var(--muted); }
+.about-content p { max-inline-size: var(--measure); }
+.about-scope { padding: var(--s4); border-inline-start: 3px solid var(--focus); background: var(--soft); }
+.about-scope h3 { margin-block-end: var(--s2); color: var(--ink); }
 .site-footer { padding-block: var(--s6); background: var(--graphite); color: var(--surface); }
 .footer-layout, .footer-nav { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); }
 .footer-layout { justify-content: space-between; }
@@ -377,13 +408,14 @@ html:has(.product-dialog[open]) { overflow: hidden; }
   max-block-size: calc(100% - var(--s4));
   max-block-size: calc(100dvb - var(--s4));
   padding: 0;
+  overflow: hidden;
   border: var(--border);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-dialog);
-  overscroll-behavior: contain;
 }
+.product-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .product-dialog::backdrop { background: var(--backdrop); }
 .dialog-top {
   display: flex;
@@ -391,7 +423,15 @@ html:has(.product-dialog[open]) { overflow: hidden; }
   padding: var(--s3) var(--s4);
   border-block-end: var(--border);
 }
-.dialog-content { display: grid; align-items: start; gap: var(--s5); padding: var(--s4); overflow-wrap: anywhere; }
+.dialog-content {
+  display: grid;
+  align-items: start;
+  gap: var(--s5);
+  padding: var(--s4);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
 .detail-copy { display: grid; justify-items: start; gap: var(--s3); }
 .detail-copy h2 { font-size: clamp(1.65rem, 4vw, 2.65rem); }
 .detail-facts { display: grid; gap: var(--s3); font-size: var(--text-small); }
@@ -402,6 +442,11 @@ html:has(.product-dialog[open]) { overflow: hidden; }
 .size-chart { max-inline-size: 100%; }
 .size-chart img { block-size: auto; }
 .detail-copy .order-action { justify-items: start; }
+
+@media (width < 38rem) {
+  .hero-copy { gap: var(--s3); padding-block: var(--s4); }
+  .hero-art { min-block-size: clamp(7rem, 30vw, 12rem); }
+}
 
 @media (min-width: 38rem) {
   .hero h1 { max-inline-size: none; }
@@ -424,7 +469,11 @@ html:has(.product-dialog[open]) { overflow: hidden; }
   .hero h1 { max-inline-size: 8ch; }
   .hero-art { min-block-size: 100%; }
   .hero-caption { inset: auto var(--s4) var(--s4) auto; }
-  .faq { align-items: start; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--s10); }
+  .faq, .about { align-items: start; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--s10); }
+}
+
+@media (width < 48rem) {
+  html:has(.navigation-fallback) { scroll-padding-block-start: calc(var(--header-height) + 6rem); }
 }
 
 @media (min-width: 58rem) {
