@@ -22,7 +22,7 @@ a { color: inherit; }
 button { color: inherit; font: inherit; cursor: pointer; }
 img { display: block; max-inline-size: 100%; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: var(--s1); }
-:where(.hero-copy, .guide, .site-footer) :focus-visible { outline-color: var(--cyan); }
+:where(.hero-copy, .site-footer) :focus-visible { outline-color: var(--cyan); }
 
 .container {
   inline-size: min(var(--content), 100% - var(--gutter) * 2);
@@ -335,29 +335,24 @@ img { display: block; max-inline-size: 100%; }
 .order-note:empty { display: none; }
 
 /* Ordering guide, FAQ and footer */
-.guide { background: var(--graphite); color: var(--surface); }
-.guide p { color: var(--silver); }
-.guide h2 + p { margin-block-start: var(--s3); }
+.support-layout, .about {
+  display: grid;
+  gap: var(--s8);
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.support-layout h2, .about h2 { font-size: clamp(1.65rem, 3.5vw, 2.5rem); }
+.support-layout h2 { margin-block-end: var(--s4); }
 .steps {
   display: grid;
   gap: var(--s4);
-  margin: var(--s6) 0 0;
-  padding: 0;
-  list-style: none;
+  max-inline-size: var(--measure);
+  margin: 0;
+  padding-inline-start: var(--s6);
 }
-.steps li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-content: start;
-  align-items: center;
-  gap: var(--s2) var(--s3);
-  padding-block-start: var(--s4);
-  border-block-start: 1px solid var(--line-dark);
-}
-.steps svg { color: var(--cyan); }
-.steps p { grid-column: 2; font-size: var(--text-small); }
-.faq, .about { display: grid; gap: var(--s6); }
-.faq h2 { max-inline-size: 12ch; }
+.steps li { padding-inline-start: var(--s1); }
+.steps li::marker { color: var(--focus); font-weight: var(--weight-bold); }
+.steps h3 { font-size: var(--text); }
+.steps p { margin-block-start: var(--s1); color: var(--muted); font-size: var(--text-small); }
 .faq-list { border-block-start: var(--border); }
 .faq details { border-block-end: var(--border); }
 .faq summary {
@@ -394,8 +389,7 @@ img { display: block; max-inline-size: 100%; }
 .about { border-block-start: var(--border); }
 .about-content { display: grid; gap: var(--s4); color: var(--muted); }
 .about-content p { max-inline-size: var(--measure); }
-.about-scope { padding: var(--s4); border-inline-start: 3px solid var(--focus); background: var(--soft); }
-.about-scope h3 { margin-block-end: var(--s2); color: var(--ink); }
+.about-scope h3 { margin-block-end: var(--s1); color: var(--ink); font-size: var(--text); }
 .site-footer { padding-block: var(--s6); background: var(--graphite); color: var(--surface); }
 .footer-layout, .footer-nav { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); }
 .footer-layout { justify-content: space-between; }
@@ -450,7 +444,7 @@ html:has(.product-dialog[open]) { overflow: hidden; }
 
 @media (min-width: 38rem) {
   .hero h1 { max-inline-size: none; }
-  .product-grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dialog-content { padding: var(--s6); }
   .dialog-content:has(.detail-gallery) { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
   .dialog-content:has(.detail-gallery) .detail-copy { grid-area: 1 / 2; }
@@ -469,7 +463,11 @@ html:has(.product-dialog[open]) { overflow: hidden; }
   .hero h1 { max-inline-size: 8ch; }
   .hero-art { min-block-size: 100%; }
   .hero-caption { inset: auto var(--s4) var(--s4) auto; }
-  .faq, .about { align-items: start; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--s10); }
+  .support-layout, .about {
+    align-items: start;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
 }
 
 @media (width < 48rem) {
@@ -478,9 +476,6 @@ html:has(.product-dialog[open]) { overflow: hidden; }
 
 @media (min-width: 58rem) {
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s5); }
-  .steps li { display: flex; flex-direction: column; align-items: flex-start; }
-  .steps svg { margin-block-end: var(--s1); }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
